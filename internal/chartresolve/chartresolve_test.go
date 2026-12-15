@@ -226,13 +226,8 @@ func TestResolve_repoChart(t *testing.T) {
 	}
 }
 
-// TestNewPullAction_registryClientWired guards matthyx's blocker: action.Pull
-// without a registry client deref-panics on oci:// pulls. We don't run a full
-// OCI roundtrip here — that requires an htpasswd-authenticated distribution
-// registry which transitively breaks our go.mod (helm's repotest pulls in
-// `distribution/distribution/v3` whose deps don't resolve cleanly). Verifying
-// that Configuration carries a non-nil RegistryClient catches the regression
-// matthyx flagged; a full OCI roundtrip belongs in a containerized CI step.
+// Keep a focused check of the pull configuration alongside the authenticated
+// round trip in TestAuthenticatedOCIChartPull.
 func TestNewPullAction_registryClientWired(t *testing.T) {
 	tmp := t.TempDir()
 	pull, cfg, err := newPullAction(Options{Version: "1.2.3"}, tmp)
